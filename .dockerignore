@@ -1,0 +1,16 @@
+*
+!package.json
+!package-lock.json
+!public/
+!index.html
+!scripts/
+!src/
+!deploy/
+!shared/
+!desktop/
+!tsconfig.json
+!go.mod
+!go.sum
+!cmd/
+!internal/
+!tests/

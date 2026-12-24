@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "live.soundstage.control",
+  "productName": "Soundstage",
+  "executableName": "Soundstage",
+  "directories": {
+    "app": ".local/desktop-package",
+    "output": "release",
+    "buildResources": "build"
+  },
+  "asar": true,
+  "npmRebuild": false,
+  "files": ["desktop-dist/**/*", "dist/**/*", "package.json"],
+  "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+  "publish": null,
+  "mac": {
+    "category": "public.app-category.entertainment",
+    "icon": "build/icon.icns",
+    "identity": "-",
+    "hardenedRuntime": false,
+    "notarize": false,
+    "target": ["dmg", "zip"]
+  },
+  "dmg": {
+    "sign": false
+  },
+  "win": {
+    "icon": "build/icon.ico",
+    "target": ["nsis", "zip"],
+    "signExecutable": false
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "shortcutName": "\u58f0\u573a Soundstage",
+    "deleteAppDataOnUninstall": false,
+    "artifactName": "${productName}-${version}-${os}-${arch}-setup.${ext}"
+  },
+  "linux": {
+    "category": "AudioVideo",
+    "icon": "build/icon.png",
+    "maintainer": "Soundstage Live",
+    "target": ["AppImage", "deb"]
+  }
+}

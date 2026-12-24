@@ -1,0 +1,15 @@
+# Build from an already verified Linux amd64 binary and web-dist directory.
+FROM debian:bookworm-slim AS api
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates tzdata curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --uid 1000 --create-home app \
+    && mkdir -p /app/media && chown app:app /app/media
+WORKDIR /app
+COPY soundstage-linux-amd64 /usr/local/bin/soundstage
+USER app
+CMD ["soundstage", "judge"]
+
+FROM nginx:alpine AS gateway
+COPY web-dist/ /srv/site/
+COPY deploy/default.conf.template /etc/nginx/templates/default.conf.template
+COPY deploy/forward.conf /etc/nginx/forward.conf

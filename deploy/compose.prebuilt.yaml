@@ -1,0 +1,44 @@
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+x-api: &api
+  image: soundstage-api:${RELEASE_ID:?Set RELEASE_ID}
+  build:
+    context: .
+    dockerfile: deploy/Dockerfile.prebuilt
+    target: api
+  logging: *logging
+services:
+  migrate:
+    <<: *api
+  judge-api:
+    <<: *api
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "5", "http://127.0.0.1:4300/api/health"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 15s
+  vote-api:
+    <<: *api
+    image: soundstage-api:${VOTE_RELEASE_ID:-${RELEASE_ID:?Set RELEASE_ID}}
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "5", "http://127.0.0.1:4310/api/health"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 15s
+  gateway:
+    image: soundstage-web:${RELEASE_ID:?Set RELEASE_ID}
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.prebuilt
+      target: gateway
+    logging: *logging
+    depends_on:
+      judge-api:
+        condition: service_healthy
+      vote-api:
+        condition: service_healthy

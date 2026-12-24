@@ -1,0 +1,17 @@
+# 在已有 HTTPS server 中引入，三个域名都转到同一内层网关。
+location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $soundstage_upgrade;
+    proxy_read_timeout 100s;
+    proxy_send_timeout 100s;
+}
+# 下列 map 放在 http 块中，不能写在 server 内
+# map $http_upgrade $soundstage_upgrade {
+#     default upgrade;
+#     '' close;
+# }

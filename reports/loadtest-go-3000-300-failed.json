@@ -1,0 +1,168 @@
+{
+  "apiPIDs": {
+    "judge": 20290,
+    "vote": 20295
+  },
+  "arch": "arm64",
+  "baselineVoting": {
+    "statusCodes": {
+      "200": 200
+    },
+    "errors": {},
+    "requests": 200,
+    "durationSeconds": 0.026146417,
+    "requestsPerSecond": 7649.23163277018,
+    "p50Ms": 0.519,
+    "p95Ms": 1.815,
+    "p99Ms": 14.998,
+    "maxMs": 15.008
+  },
+  "concurrentJudgeCancel": {
+    "statusCodes": {
+      "200": 100
+    },
+    "errors": {},
+    "requests": 100,
+    "durationSeconds": 1.8310905,
+    "requestsPerSecond": 54.61226520480555,
+    "p50Ms": 30.947,
+    "p95Ms": 174.583,
+    "p99Ms": 191.821,
+    "maxMs": 192.4
+  },
+  "concurrentJudgeSubmit": {
+    "statusCodes": {
+      "200": 100
+    },
+    "errors": {},
+    "requests": 100,
+    "durationSeconds": 1.831082167,
+    "requestsPerSecond": 54.61251373762082,
+    "p50Ms": 34.053,
+    "p95Ms": 190.388,
+    "p99Ms": 208.216,
+    "maxMs": 217.153
+  },
+  "connections": 3000,
+  "correctness": [
+    {
+      "expectedVotes": 10000,
+      "scoreFailures": 0,
+      "votesInDatabase": 9927
+    }
+  ],
+  "deviceRegistration": {
+    "statusCodes": {
+      "200": 2000
+    },
+    "errors": {},
+    "requests": 2000,
+    "durationSeconds": 0.19376,
+    "requestsPerSecond": 10322.04789430223,
+    "p50Ms": 8.414,
+    "p95Ms": 16.526,
+    "p99Ms": 24.861,
+    "maxMs": 29.064
+  },
+  "finishedAt": "2026-12-23T03:18:14Z",
+  "go": "go1.27.5",
+  "httpConcurrency": 300,
+  "logicalCPUs": 16,
+  "mixedVoting": {
+    "statusCodes": {
+      "0": 73,
+      "200": 9927
+    },
+    "errors": {
+      "Post \"http://127.0.0.1:56899/api/vote\": dial tcp 127.0.0.1:56899: connect: connection reset by peer": 27,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60216-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60221-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60222-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60224-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60225-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60226-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60227-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60228-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60229-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60249-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60250-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60252-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60253-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60254-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60256-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60257-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60258-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60259-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60260-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60261-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60262-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60263-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60264-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60265-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60266-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60267-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60268-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60269-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60270-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60271-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60272-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60273-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60274-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60275-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60278-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60279-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60280-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60282-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60285-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60288-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": read tcp 127.0.0.1:60289-\u003e127.0.0.1:56899: read: connection reset by peer": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": write tcp 127.0.0.1:60223-\u003e127.0.0.1:56899: write: broken pipe": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": write tcp 127.0.0.1:60251-\u003e127.0.0.1:56899: write: broken pipe": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": write tcp 127.0.0.1:60255-\u003e127.0.0.1:56899: write: broken pipe": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": write tcp 127.0.0.1:60286-\u003e127.0.0.1:56899: write: broken pipe": 1,
+      "Post \"http://127.0.0.1:56899/api/vote\": write tcp 127.0.0.1:60287-\u003e127.0.0.1:56899: write: broken pipe": 1
+    },
+    "requests": 10000,
+    "durationSeconds": 0.706711833,
+    "requestsPerSecond": 14150.039001823252,
+    "p50Ms": 17.945,
+    "p95Ms": 33.053,
+    "p99Ms": 35.125,
+    "maxMs": 48.321
+  },
+  "notes": [
+    "Loopback direct API. Client, APIs and PostgreSQL share one host.",
+    "Only disposable database. No production event writes.",
+    "Vote credentials preseeded for isolated write-path measurement. API registration measured separately.",
+    "Includes PostgreSQL writes and role WebSocket fanout. Excludes TLS and Nginx/OpenResty."
+  ],
+  "os": "darwin",
+  "passed": false,
+  "poolSizes": {
+    "judge": 8,
+    "vote": 12
+  },
+  "postgresql": "17.12 (Homebrew)",
+  "resources": {
+    "judgePeakRssKiB": 24400,
+    "votePeakRssKiB": 229248
+  },
+  "serverLogDirectory": ".local/go-load-2034422838",
+  "soakSeconds": 0,
+  "startedAt": "2026-12-23T03:18:11Z",
+  "totalSeconds": 2.523338542,
+  "voteCount": 10000,
+  "websocketConnect": {
+    "statusCodes": {
+      "101": 3000
+    },
+    "errors": {},
+    "requests": 3000,
+    "durationSeconds": 0.093243416,
+    "requestsPerSecond": 32173.853433254742,
+    "p50Ms": 2.928,
+    "p95Ms": 4.56,
+    "p99Ms": 5.387,
+    "maxMs": 6.522
+  }
+}

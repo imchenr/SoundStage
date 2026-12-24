@@ -1,0 +1,174 @@
+{
+  "apiPIDs": {
+    "judge": 20618,
+    "vote": 20623
+  },
+  "arch": "arm64",
+  "baselineVoting": {
+    "statusCodes": {
+      "200": 200
+    },
+    "errors": {},
+    "requests": 200,
+    "durationSeconds": 0.030951166,
+    "requestsPerSecond": 6461.792101790285,
+    "p50Ms": 0.46,
+    "p95Ms": 0.672,
+    "p99Ms": 20.712,
+    "maxMs": 21.931
+  },
+  "concurrentJudgeCancel": {
+    "statusCodes": {
+      "200": 100
+    },
+    "errors": {},
+    "requests": 100,
+    "durationSeconds": 4.166075167,
+    "requestsPerSecond": 24.003407521811525,
+    "p50Ms": 132.649,
+    "p95Ms": 328.919,
+    "p99Ms": 441.525,
+    "maxMs": 442.95
+  },
+  "concurrentJudgeSubmit": {
+    "statusCodes": {
+      "200": 100
+    },
+    "errors": {},
+    "requests": 100,
+    "durationSeconds": 4.166072667,
+    "requestsPerSecond": 24.003421925909485,
+    "p50Ms": 134.739,
+    "p95Ms": 333.146,
+    "p99Ms": 348.409,
+    "maxMs": 386.673
+  },
+  "connections": 10000,
+  "correctness": [
+    {
+      "expectedVotes": 10000,
+      "scoreFailures": 0,
+      "votesInDatabase": 10000
+    }
+  ],
+  "deadlineRejection": {
+    "statusCodes": {
+      "409": 100
+    },
+    "errors": {},
+    "requests": 100,
+    "durationSeconds": 0.042700542,
+    "requestsPerSecond": 2341.8906486011347,
+    "p50Ms": 17.021,
+    "p95Ms": 25.721,
+    "p99Ms": 27.197,
+    "maxMs": 27.407
+  },
+  "deviceRegistration": {
+    "statusCodes": {
+      "200": 3000
+    },
+    "errors": {},
+    "requests": 3000,
+    "durationSeconds": 0.290791417,
+    "requestsPerSecond": 10316.673136195075,
+    "p50Ms": 8.438,
+    "p95Ms": 17.328,
+    "p99Ms": 32.545,
+    "maxMs": 39.803
+  },
+  "duplicateRejection": {
+    "statusCodes": {
+      "409": 500
+    },
+    "errors": {},
+    "requests": 500,
+    "durationSeconds": 0.027619792,
+    "requestsPerSecond": 18102.9603698681,
+    "p50Ms": 5.363,
+    "p95Ms": 5.918,
+    "p99Ms": 6.075,
+    "maxMs": 6.404
+  },
+  "finalBallots": 10000,
+  "finishedAt": "2026-12-23T03:20:30Z",
+  "go": "go1.27.5",
+  "httpConcurrency": 100,
+  "logicalCPUs": 16,
+  "mixedVoting": {
+    "statusCodes": {
+      "200": 10000
+    },
+    "errors": {},
+    "requests": 10000,
+    "durationSeconds": 4.165658667,
+    "requestsPerSecond": 2400.580748302583,
+    "p50Ms": 56.791,
+    "p95Ms": 80.559,
+    "p99Ms": 123.32,
+    "maxMs": 284.359
+  },
+  "notes": [
+    "Loopback direct API. Client, APIs and PostgreSQL share one host.",
+    "Only disposable database. No production event writes.",
+    "Vote credentials preseeded for isolated write-path measurement. API registration measured separately.",
+    "Includes PostgreSQL writes and role WebSocket fanout. Excludes TLS and Nginx/OpenResty."
+  ],
+  "os": "darwin",
+  "passed": true,
+  "poolSizes": {
+    "judge": 8,
+    "vote": 12
+  },
+  "postgresql": "17.12 (Homebrew)",
+  "resources": {
+    "judgePeakRssKiB": 24624,
+    "votePeakRssKiB": 638592
+  },
+  "serverLogDirectory": ".local/go-load-3769759577",
+  "soakSeconds": 45,
+  "startedAt": "2026-12-23T03:19:34Z",
+  "sustainedReads": {
+    "statusCodes": {
+      "200": 8925
+    },
+    "errors": {},
+    "requests": 8925,
+    "durationSeconds": 45.001489333,
+    "requestsPerSecond": 198.3267694532771,
+    "p50Ms": 2.24,
+    "p95Ms": 8.172,
+    "p99Ms": 23.331,
+    "maxMs": 150.985
+  },
+  "totalSeconds": 56.21489725,
+  "unexpectedDisconnects": 0,
+  "voteCount": 10000,
+  "websocketConnect": {
+    "statusCodes": {
+      "101": 10000
+    },
+    "errors": {},
+    "requests": 10000,
+    "durationSeconds": 0.340124416,
+    "requestsPerSecond": 29401.00601304671,
+    "p50Ms": 3.201,
+    "p95Ms": 5.035,
+    "p99Ms": 7.536,
+    "maxMs": 10.908
+  },
+  "websocketMessages": 610000,
+  "websocketReconnect": {
+    "statusCodes": {
+      "101": 500
+    },
+    "errors": {},
+    "requests": 500,
+    "durationSeconds": 0.047500084,
+    "requestsPerSecond": 10526.297174548155,
+    "p50Ms": 8.258,
+    "p95Ms": 15.481,
+    "p99Ms": 15.616,
+    "maxMs": 15.743
+  }
+}

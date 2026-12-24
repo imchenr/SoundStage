@@ -1,0 +1,161 @@
+{
+  "apiPIDs": {
+    "judge": 20486,
+    "vote": 20491
+  },
+  "arch": "arm64",
+  "baselineVoting": {
+    "statusCodes": {
+      "200": 200
+    },
+    "errors": {},
+    "requests": 200,
+    "durationSeconds": 0.024441959,
+    "requestsPerSecond": 8182.650171371289,
+    "p50Ms": 0.451,
+    "p95Ms": 1.251,
+    "p99Ms": 14.857,
+    "maxMs": 14.865
+  },
+  "concurrentJudgeCancel": {
+    "statusCodes": {
+      "200": 100
+    },
+    "errors": {},
+    "requests": 100,
+    "durationSeconds": 2.095113125,
+    "requestsPerSecond": 47.730119584831485,
+    "p50Ms": 58.144,
+    "p95Ms": 177.18,
+    "p99Ms": 224.667,
+    "maxMs": 236.542
+  },
+  "concurrentJudgeSubmit": {
+    "statusCodes": {
+      "200": 100
+    },
+    "errors": {},
+    "requests": 100,
+    "durationSeconds": 2.0951035,
+    "requestsPerSecond": 47.730338859154216,
+    "p50Ms": 54.393,
+    "p95Ms": 202.644,
+    "p99Ms": 231.473,
+    "maxMs": 249.673
+  },
+  "connections": 3000,
+  "correctness": [
+    {
+      "expectedVotes": 10000,
+      "scoreFailures": 0,
+      "votesInDatabase": 10000
+    }
+  ],
+  "deadlineRejection": {
+    "statusCodes": {
+      "409": 100
+    },
+    "errors": {},
+    "requests": 100,
+    "durationSeconds": 0.049808208,
+    "requestsPerSecond": 2007.701220650219,
+    "p50Ms": 20.556,
+    "p95Ms": 34.189,
+    "p99Ms": 37.412,
+    "maxMs": 37.506
+  },
+  "deviceRegistration": {
+    "statusCodes": {
+      "200": 2000
+    },
+    "errors": {},
+    "requests": 2000,
+    "durationSeconds": 0.1910975,
+    "requestsPerSecond": 10465.86166747341,
+    "p50Ms": 8.469,
+    "p95Ms": 15.612,
+    "p99Ms": 25.754,
+    "maxMs": 29.285
+  },
+  "duplicateRejection": {
+    "statusCodes": {
+      "409": 500
+    },
+    "errors": {},
+    "requests": 500,
+    "durationSeconds": 0.037359042,
+    "requestsPerSecond": 13383.640833188389,
+    "p50Ms": 6.811,
+    "p95Ms": 9.755,
+    "p99Ms": 11.263,
+    "maxMs": 11.688
+  },
+  "finalBallots": 10000,
+  "finishedAt": "2026-12-23T03:19:34Z",
+  "go": "go1.27.5",
+  "httpConcurrency": 100,
+  "logicalCPUs": 16,
+  "mixedVoting": {
+    "statusCodes": {
+      "200": 10000
+    },
+    "errors": {},
+    "requests": 10000,
+    "durationSeconds": 0.919939708,
+    "requestsPerSecond": 10870.27759867063,
+    "p50Ms": 4.837,
+    "p95Ms": 19.544,
+    "p99Ms": 25.336,
+    "maxMs": 33.96
+  },
+  "notes": [
+    "Loopback direct API. Client, APIs and PostgreSQL share one host.",
+    "Only disposable database. No production event writes.",
+    "Vote credentials preseeded for isolated write-path measurement. API registration measured separately.",
+    "Includes PostgreSQL writes and role WebSocket fanout. Excludes TLS and Nginx/OpenResty."
+  ],
+  "os": "darwin",
+  "passed": true,
+  "poolSizes": {
+    "judge": 8,
+    "vote": 12
+  },
+  "postgresql": "17.12 (Homebrew)",
+  "resources": {
+    "judgePeakRssKiB": 25024,
+    "votePeakRssKiB": 218416
+  },
+  "serverLogDirectory": ".local/go-load-2214437484",
+  "soakSeconds": 0,
+  "startedAt": "2026-12-23T03:19:23Z",
+  "totalSeconds": 10.785371542,
+  "unexpectedDisconnects": 0,
+  "voteCount": 10000,
+  "websocketConnect": {
+    "statusCodes": {
+      "101": 3000
+    },
+    "errors": {},
+    "requests": 3000,
+    "durationSeconds": 0.097174375,
+    "requestsPerSecond": 30872.33645701349,
+    "p50Ms": 2.981,
+    "p95Ms": 5.333,
+    "p99Ms": 6.751,
+    "maxMs": 9.203
+  },
+  "websocketMessages": 326951,
+  "websocketReconnect": {
+    "statusCodes": {
+      "101": 500
+    },
+    "errors": {},
+    "requests": 500,
+    "durationSeconds": 0.039551792,
+    "requestsPerSecond": 12641.65224169868,
+    "p50Ms": 9.094,
+    "p95Ms": 11.141,
+    "p99Ms": 11.575,
+    "maxMs": 13.521
+  }
+}

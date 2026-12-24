@@ -1,0 +1,13 @@
+CREATE SCHEMA IF NOT EXISTS judge;
+ CREATE SCHEMA IF NOT EXISTS vote;
+ CREATE TABLE IF NOT EXISTS judge.live(singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton), mode text NOT NULL,body jsonb NOT NULL,rev bigint NOT NULL DEFAULT 1);
+ CREATE TABLE IF NOT EXISTS judge.accounts(scope text, id text, hash text NOT NULL, failures int DEFAULT 0, locked timestamptz, PRIMARY KEY(scope,id));
+ CREATE TABLE IF NOT EXISTS judge.sessions(token text PRIMARY KEY,scope text,id text,expires timestamptz NOT NULL,FOREIGN KEY(scope,id) REFERENCES judge.accounts ON DELETE CASCADE);
+ CREATE TABLE IF NOT EXISTS judge.history(seq bigserial PRIMARY KEY, ts timestamptz DEFAULT now(), mode text, action text, detail text);
+ CREATE TABLE IF NOT EXISTS vote.gate(singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton),epoch uuid,program uuid,deadline bigint,editable boolean);
+ CREATE TABLE IF NOT EXISTS vote.presence(instance uuid PRIMARY KEY, pages int NOT NULL, expires timestamptz NOT NULL);
+ CREATE TABLE IF NOT EXISTS vote.devices(token text PRIMARY KEY, issued timestamptz DEFAULT now());
+ ALTER TABLE vote.devices ADD COLUMN IF NOT EXISTS audience_no bigserial;
+ CREATE UNIQUE INDEX IF NOT EXISTS devices_audience_no ON vote.devices(audience_no);
+ CREATE TABLE IF NOT EXISTS vote.participants(epoch uuid NOT NULL,device text REFERENCES vote.devices(token),joined timestamptz DEFAULT clock_timestamp(),PRIMARY KEY(epoch,device));
+ CREATE TABLE IF NOT EXISTS vote.ballots(epoch uuid,program uuid,device text REFERENCES vote.devices, choice text CHECK(choice IN ('like','dislike')) NOT NULL,ts timestamptz DEFAULT clock_timestamp(), PRIMARY KEY(epoch,program,device));

@@ -1,0 +1,7 @@
+*
+!soundstage-linux-amd64
+!web-dist/
+!web-dist/**
+!deploy/
+!deploy/default.conf.template
+!deploy/forward.conf

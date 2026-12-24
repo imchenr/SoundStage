@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.local/
+.env
+*.log
+.DS_Store
+web-dist/
+backups/
+desktop-dist/
