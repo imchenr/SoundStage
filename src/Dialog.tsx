@@ -92,7 +92,8 @@ const labels: Record<string, string> = {
 async function importMedia(kind: string, file?: File) {
   if (native) return pickMedia(kind);
   if (!file) return;
-  if (kind === "video") throw Error("完整节目视频请使用 Electron 桌面端导入");
+  if (kind === "video" && !file.type.startsWith("image/"))
+    throw Error("节目视频请使用 Electron 桌面端导入，图片可直接上传");
   return uploadMedia(file);
 }
 function LocalMedia({
@@ -106,7 +107,7 @@ function LocalMedia({
   onChange(value: string): void;
   toast: Toast;
 }) {
-  const label = kind === "photo" ? "上传选手照片" : "导入完整节目视频";
+  const label = kind === "photo" ? "上传选手照片" : "导入节目视频或图片";
   async function choose(
     e?:
       React.ChangeEvent<HTMLInputElement> | React.MouseEvent<HTMLButtonElement>,
@@ -124,8 +125,11 @@ function LocalMedia({
   return (
     <div className="local-media">
       {value &&
-        (kind === "photo" ? (
-          <img src={art(value)} alt="选手照片预览" />
+        (!movie(value) ? (
+          <img
+            src={art(value)}
+            alt={kind === "photo" ? "选手照片预览" : "节目图片预览"}
+          />
         ) : (
           <video src={art(value)} muted controls preload="metadata" />
         ))}
@@ -142,7 +146,9 @@ function LocalMedia({
             hidden
             type="file"
             accept={
-              kind === "photo" ? ".jpg,.jpeg,.png,.webp" : ".mp4,.webm,.mov"
+              kind === "photo"
+                ? ".jpg,.jpeg,.png,.webp"
+                : ".mp4,.webm,.mov,.jpg,.jpeg,.png,.webp"
             }
             onChange={choose}
           />
@@ -150,7 +156,7 @@ function LocalMedia({
       )}
       {value && (
         <Button type="button" onClick={() => onChange("")}>
-          移除{kind === "photo" ? "照片" : "视频"}
+          移除{kind === "photo" ? "照片" : "素材"}
         </Button>
       )}
     </div>
@@ -507,6 +513,15 @@ function Settings({
       <div className="settings-columns">
         <div>
           <label>
+            主标题（比赛名称上方）
+            <Input
+              maxLength={100}
+              value={c.mainTitle || ""}
+              onChange={(e) => assign("mainTitle", e.target.value)}
+              placeholder="留空隐藏主标题"
+            />
+          </label>
+          <label>
             比赛名称
             <Input
               required
@@ -550,6 +565,23 @@ function Settings({
             local
             toast={toast}
           />
+          <label>
+            主页面与节目背景特效
+            <Select
+              value={c.backgroundEffect || "glow"}
+              onChange={(e) =>
+                assign(
+                  "backgroundEffect",
+                  e.target.value as Configuration["backgroundEffect"],
+                )
+              }
+            >
+              <option value="glow">流动柔光</option>
+              <option value="particles">星光粒子</option>
+              <option value="none">关闭特效</option>
+            </Select>
+          </label>
+          <p>仅在主页面和节目背景页显示，节目视频和全屏图片保持原始画面。</p>
           <h3>网页端背景与图片</h3>
           <p>
             各端独立上传到服务器，图片最大 12
@@ -1217,7 +1249,7 @@ export default function Dialog({
                       节目类型
                       <Select name="type" defaultValue={q?.type}>
                         <option value="contest">比赛节目</option>
-                        <option value="intermission">中场表演</option>
+                        <option value="intermission">嘉宾表演</option>
                       </Select>
                     </label>
                   </div>
@@ -1232,9 +1264,10 @@ export default function Dialog({
                   <Background value={bg} onChange={setBg} local toast={toast} />
                 </div>
                 <div className="video-column">
-                  <h3>完整节目视频</h3>
+                  <h3>节目视频 / 图片</h3>
                   <p>
-                    通过“节目视频”场景播放，背投有声、无文字遮挡，播放结束停留在最后一帧。
+                    通过“节目视频 /
+                    图片”场景展示。视频背投有声，结束后停留在最后一帧。图片保持静态显示，两者均无文字与特效遮挡。本地图片和视频请随客户端素材一并备份。
                   </p>
                   <LocalMedia
                     kind="video"
@@ -1370,7 +1403,7 @@ export default function Dialog({
                       <b>{p.name}</b>
                       <small>
                         {p.artist} ·{" "}
-                        {p.type === "intermission" ? "中场表演" : "比赛节目"}
+                        {p.type === "intermission" ? "嘉宾表演" : "比赛节目"}
                       </small>
                     </span>
                     <Button
@@ -1636,7 +1669,7 @@ export default function Dialog({
           )}
           {type === "confirm" && (
             <>
-              <p>{q.body}</p>
+              <p className="confirmation-body">{q.body}</p>
               <div className="actions">
                 <Button onClick={close}>取消</Button>
                 <Button

@@ -5,6 +5,7 @@ import type {
   RankingRow,
   Award,
   LotteryRound,
+  BackgroundEffect,
 } from "../shared/types";
 import React, { useEffect, useState, useRef } from "react";
 import QRCode from "qrcode";
@@ -20,6 +21,34 @@ export function QR({ text }: { text: string }) {
     }).then(set);
   }, [text]);
   return src ? <img className="qr" src={src} alt="扫码进入" /> : null;
+}
+function BackgroundEffects({ effect }: { effect: BackgroundEffect }) {
+  if (effect === "none") return null;
+  return (
+    <div className={"stage-effects effect-" + effect} aria-hidden="true">
+      {effect === "particles" ? (
+        Array.from({ length: 24 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              left: `${(i * 41 + 7) % 100}%`,
+              top: `${(i * 29 + 13) % 100}%`,
+              width: `${0.12 + (i % 3) * 0.08}cqw`,
+              height: `${0.12 + (i % 3) * 0.08}cqw`,
+              animationDelay: `${-i * 1.7}s`,
+              animationDuration: `${12 + (i % 5) * 3}s`,
+            }}
+          />
+        ))
+      ) : (
+        <>
+          <i />
+          <i />
+          <i />
+        </>
+      )}
+    </div>
+  );
 }
 export function Backdrop({
   bg,
@@ -424,20 +453,32 @@ export function Stage({
   return (
     <div className="stage">
       {scene === "video" ? (
-        <video
-          className="performance-video"
-          key={p?.id + d.video}
-          src={art(d.video)}
-          autoPlay
-          playsInline
-          preload="auto"
-          muted={!output}
-        />
+        movie(d.video) ? (
+          <video
+            className="performance-video"
+            key={p?.id + d.video}
+            src={art(d.video)}
+            autoPlay
+            playsInline
+            preload="auto"
+            muted={!output}
+          />
+        ) : (
+          <img
+            className="performance-image"
+            key={p?.id + d.video}
+            src={art(d.video)}
+            alt=""
+          />
+        )
       ) : (
         <Backdrop
           bg={bg}
           fit={side ? d.webBackdropFit || "contain" : undefined}
         />
+      )}
+      {["main", "program"].includes(scene) && (
+        <BackgroundEffects effect={d.backgroundEffect || "glow"} />
       )}
       {side && <WebImages data={d} stage />}
       {scene !== "video" && (
@@ -477,12 +518,27 @@ export function Stage({
                 )}{" "}
                 {d.mainRight}
               </div>
-              <h1
-                style={{ fontSize: Math.min(9, 82 / d.title.length) + "cqw" }}
-              >
-                {d.title}
-              </h1>
-              {d.subtitle && <div className="artist">{d.subtitle}</div>}
+              <div className="main-heading">
+                {d.mainTitle && (
+                  <div
+                    className="main-title"
+                    style={{
+                      fontSize: Math.min(2.8, 100 / d.mainTitle.length) + "cqw",
+                    }}
+                  >
+                    {d.mainTitle}
+                  </div>
+                )}
+                <h1
+                  style={{
+                    fontSize:
+                      Math.min(9, 82 / Math.max(1, d.title.length)) + "cqw",
+                  }}
+                >
+                  {d.title}
+                </h1>
+                {d.subtitle && <div className="artist">{d.subtitle}</div>}
+              </div>
               <div className="main-bottom">
                 {!side && d.mainBottomImage && art(d.mainBottomImage) && (
                   <img src={art(d.mainBottomImage)} alt="" />
@@ -494,7 +550,7 @@ export function Stage({
           {scene === "program" && p && (
             <div className="program-layout">
               <div className="program-copy">
-                {p.type === "intermission" && <em>中 场 表 演</em>}
+                {p.type === "intermission" && <em>嘉 宾 表 演</em>}
                 <h1
                   style={{
                     fontSize:

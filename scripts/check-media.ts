@@ -60,7 +60,7 @@ try {
   for (const [button, file] of [
     ["上传选手照片", resolve("public/art/sea.webp")],
     ["上传背景图片", resolve("public/art/dawn.webp")],
-    ["导入完整节目视频", profile + "/demo.webm"],
+    ["导入节目视频或图片", profile + "/demo.webm"],
   ]) {
     await app.evaluate(({ dialog }, file) => {
       dialog.showOpenDialog = async () => ({
@@ -90,7 +90,9 @@ try {
       .evaluate((e: HTMLImageElement) => e.naturalWidth),
     1920,
   );
-  await admin.getByRole("button", { name: "节目视频", exact: true }).click();
+  await admin
+    .getByRole("button", { name: "节目视频 / 图片", exact: true })
+    .click();
   await stage.locator(".performance-video").waitFor();
   await stage.waitForFunction(
     () =>
@@ -167,6 +169,10 @@ try {
     .locator(".dialog-programs .line")
     .filter({ hasText: scoredProgram })
     .getByRole("button", { name: "设为当前" })
+    .click();
+  await admin
+    .locator(".dialog-confirm")
+    .getByRole("button", { name: "确认", exact: true })
     .click();
   await admin.locator(".current header button").click();
   await app.evaluate(({ dialog }, file) => {

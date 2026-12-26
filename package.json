@@ -29,6 +29,8 @@
     "check:sounds": "tsx scripts/check-sounds.ts",
     "check:server": "tsx scripts/check-server.ts",
     "check:appearance": "tsx scripts/check-appearance.ts",
+    "check:stage": "tsx scripts/check-stage-updates.ts",
+    "check:stage:desktop": "tsx scripts/check-stage-desktop.ts",
     "build:client": "tsx scripts/build.ts && npm run build:desktop",
     "package:checksums": "tsx scripts/checksums.ts",
     "test:packaging": "node --import tsx --test tests/packaging.test.ts",

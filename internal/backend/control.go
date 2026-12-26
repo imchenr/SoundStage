@@ -59,11 +59,11 @@ func control(s *EventState, b Object, now int64, rows int) {
 		}
 		if b["video"] != nil {
 			v, ok := b["video"].(string)
-			require(ok, "节目视频无效")
+			require(ok, "节目视频或图片无效")
 			video = v
 		}
 		require(photo == "" || imagePattern.MatchString(photo), "选手照片无效")
-		require(video == "" || videoPattern.MatchString(video), "节目视频无效")
+		require(video == "" || mediaPattern.MatchString(video), "节目视频或图片无效")
 		item := Program{ID: uuid(), Name: text(b["name"], 40), Artist: text(b["artist"], 40), Type: typ, BG: bg, Photo: photo, Video: video, Stage: "候场"}
 		if q != nil {
 			item.ID = q.ID
@@ -115,6 +115,9 @@ func control(s *EventState, b Object, now int64, rows int) {
 			}
 		}
 		require(target != "", "没有可切换的节目")
+		if b.str("action") == "next" && b.str("id") != "" {
+			require(target == b.str("id"), "节目顺序已改变，请重新确认", 409)
+		}
 		if target != currentID(s) {
 			if p != nil && (b.str("action") == "next" || p.Stage == "演唱中") {
 				p.Stage = "已结束"
@@ -135,7 +138,7 @@ func control(s *EventState, b Object, now int64, rows int) {
 			require(p != nil, "参数无效")
 		}
 		if v == "video" {
-			require(p != nil && p.Video != "", "请先为节目导入完整视频")
+			require(p != nil && p.Video != "", "请先为节目导入视频或图片")
 		}
 		if contains([]string{"scoring", "vote", "score"}, v) {
 			requireContest()

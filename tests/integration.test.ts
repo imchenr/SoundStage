@@ -319,12 +319,21 @@ test(
       config: {
         ...d.config,
         duration: 5,
+        mainTitle: "年度音乐盛典",
+        backgroundEffect: "particles",
         mainLeftImage: "local:" + pictureId,
         webBackdrop: "server:" + pictureId,
         backdrop: "server:" + pictureId,
       },
     });
     const legacyConfig = (await snapshot()).config;
+    assert.equal(legacyConfig.mainTitle, "年度音乐盛典");
+    assert.equal(legacyConfig.backgroundEffect, "particles");
+    for (const role of ["stage", "side"]) {
+      const display = await snapshot(role, null);
+      assert.equal(display.mainTitle, "年度音乐盛典");
+      assert.equal(display.backgroundEffect, "particles");
+    }
     const independent = (backdrop: string, fit: string, leftImage = "") => ({
       backdrop,
       fit,

@@ -244,7 +244,7 @@ function Mobile({
             {p
               ? pad(p.order) +
                 "　/　" +
-                (p.type === "contest" ? "比赛节目" : "中场表演")
+                (p.type === "contest" ? "比赛节目" : "嘉宾表演")
               : d.title}
           </small>
           <h1>{p?.name || "等待演出"}</h1>
@@ -356,7 +356,7 @@ function Mobile({
             )}
           </>
         ) : (
-          <p>{p ? "中场表演，仅供欣赏" : "请稍候"}</p>
+          <p>{p ? "嘉宾表演，仅供欣赏" : "请稍候"}</p>
         )}
         <p role="status">{message}</p>
       </section>

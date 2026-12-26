@@ -154,25 +154,30 @@ ipcMain.handle("copy", async (e, value) => {
 ipcMain.handle("pick", async (e, kind = "background", token = "") => {
   if (e.sender !== admin.webContents) return;
   const extensions =
-    kind === "video" ? ["webm", "mp4", "mov"] : ["jpg", "jpeg", "png", "webp"];
+    kind === "video"
+      ? ["webm", "mp4", "mov", "jpg", "jpeg", "png", "webp"]
+      : ["jpg", "jpeg", "png", "webp"];
   const {
     filePaths: [file],
   } = await dialog.showOpenDialog(admin, {
     title:
       kind === "video"
-        ? "选择完整节目视频"
+        ? "选择节目视频或图片"
         : kind === "prize"
           ? "选择奖品图片"
           : kind === "photo"
             ? "选择选手照片"
             : "选择本地背景图片",
     properties: ["openFile"],
-    filters: [{ name: kind === "video" ? "视频" : "图片", extensions }],
+    filters: [{ name: kind === "video" ? "视频或图片" : "图片", extensions }],
   });
   if (!file) return;
   const ext = path.extname(file).slice(1).toLowerCase();
   if (!extensions.includes(ext)) return;
-  if (kind !== "video" && (await stat(file)).size > 12000000)
+  if (
+    !["webm", "mp4", "mov"].includes(ext) &&
+    (await stat(file)).size > 12000000
+  )
     throw Error("图片不能超过 12 MB");
   const id = randomUUID() + "." + (ext === "jpeg" ? "jpg" : ext);
   await mkdir(media, { recursive: true });

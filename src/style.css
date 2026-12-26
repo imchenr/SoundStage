@@ -1655,13 +1655,67 @@ th {
   bottom: 3.2cqw;
   max-width: 85%;
 }
-.performance-video {
+.performance-video,
+.performance-image {
   width: 100%;
   height: 100%;
   object-fit: contain;
   background: #000;
   display: block;
   animation: fade 0.6s ease-out both;
+}
+.confirmation-body { white-space: pre-line; line-height: 1.9; }
+.main-heading {
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 66%;
+}
+.main-title {
+  font-size: 2.8cqw;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  text-indent: .12em;
+  max-width: 90%;
+  margin-bottom: 1.2cqw;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  color: #fff1d0;
+}
+.stage-effects { position: absolute; inset: 0; overflow: hidden; pointer-events: none; animation: fade .8s ease-out both; }
+.stage-effects i { position: absolute; display: block; pointer-events: none; }
+.effect-glow i {
+  width: 64%; height: 110%; border-radius: 50%;
+  top: -45%; left: -16%; opacity: .5;
+  background: radial-gradient(ellipse, #64dfca35, #64dfca00 70%);
+  animation: stage-glow 22s ease-in-out infinite alternate;
+}
+.effect-glow i:nth-child(2) {
+  top: 20%; left: 55%;
+  background: radial-gradient(ellipse, #dca14e30, #dca14e00 70%);
+  animation-delay: -9s; animation-duration: 28s;
+}
+.effect-glow i:nth-child(3) {
+  top: 30%; left: 10%;
+  background: radial-gradient(ellipse, #8d8bf52b, #8d8bf500 70%);
+  animation-delay: -16s; animation-duration: 32s;
+}
+.effect-particles i {
+  border-radius: 50%; background: #fff2cd; box-shadow: 0 0 .7cqw #ffe3a0a0;
+  animation: stage-particle 18s ease-in-out infinite;
+}
+@keyframes stage-glow {
+  from { transform: translate3d(-6%, -4%, 0) scale(.9); }
+  to { transform: translate3d(18%, 15%, 0) scale(1.12); }
+}
+@keyframes stage-particle {
+  0%, 100% { opacity: .12; transform: translate3d(0, 2cqw, 0); }
+  50% { opacity: .7; transform: translate3d(1.2cqw, -3cqw, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-effects, .stage-effects i { animation: none; }
+  .effect-particles i { opacity: .35; }
 }
 .contestant-photo {
   width: 11cqw;

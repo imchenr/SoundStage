@@ -49,10 +49,11 @@ import { Stage } from "./Stage";
 import Dialog from "./Dialog";
 import LotteryWinners from "./LotteryWinners";
 import SoundEffects from "./SoundEffects";
+import { programSwitchConfirmation } from "../shared/program-switch";
 const scenes: [string, LucideIcon, string][] = [
   ["main", PanelsTopLeft, "主页面"],
   ["program", Image, "节目背景"],
-  ["video", Video, "节目视频"],
+  ["video", Video, "节目视频 / 图片"],
   ["scoring", ClipboardPen, "评分中"],
   ["score", Star, "分数揭晓"],
   ["vote", Timer, "观众投票倒计时"],
@@ -135,7 +136,7 @@ export function Programs({
                 <small>{p.artist}</small>
               </span>
               {p.type === "intermission" ? (
-                <span className="mid">中场</span>
+                <span className="mid">嘉宾表演</span>
               ) : p.id === d.current ? (
                 <AudioLines className="teal" />
               ) : p.stage === "已结束" ? (
@@ -254,16 +255,9 @@ export default function Console({ conn }: { conn: Connection<AdminSnapshot> }) {
       toast("网络中断，正在重连");
       return false;
     }
-    if (
-      !force &&
-      ["next", "select"].includes(b.action) &&
-      (d.pendingCount > 0 || voting)
-    ) {
-      show("confirm", {
-        title: "切换当前节目？",
-        body: "切换会结束当前节目的投票，已提交的数据保留，反悔期内的评分将在期满后生效。",
-        action: b,
-      });
+    const confirmation = !force && programSwitchConfirmation(d, b);
+    if (confirmation) {
+      show("confirm", confirmation);
       return false;
     }
     try {
@@ -494,7 +488,7 @@ export default function Console({ conn }: { conn: Connection<AdminSnapshot> }) {
                   <strong>{p?.name || "暂无节目"}</strong>
                   <small>
                     {p?.artist || "请添加节目"}
-                    {p?.type === "intermission" ? " · 中场表演" : ""}
+                    {p?.type === "intermission" ? " · 嘉宾表演" : ""}
                   </small>
                 </div>
               </div>

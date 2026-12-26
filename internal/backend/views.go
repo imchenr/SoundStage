@@ -60,6 +60,12 @@ func view(r *ActiveRecord, role, id string, rows []RankingRow) Object {
 	base["mainRightImage"] = c.MainRightImage
 	base["mainBottomImage"] = c.MainBottomImage
 	base["subtitle"] = c.Subtitle
+	if c.MainTitle != "" {
+		base["mainTitle"] = c.MainTitle
+	}
+	if c.BackgroundEffect != "" {
+		base["backgroundEffect"] = c.BackgroundEffect
+	}
 	if role == "side" {
 		a := appearanceFor(c, role)
 		base["mainLeftImage"] = a.LeftImage

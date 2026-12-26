@@ -10,7 +10,6 @@ import (
 var assets = []string{"sky", "sea", "dawn", "city", "grove", "hills", "lake", "road", "mist", "stars", "sunset", "band"}
 var imagePattern = regexp.MustCompile(`(?i)^(local|server):[a-f0-9-]{36}\.(jpg|png|webp)$`)
 var mediaPattern = regexp.MustCompile(`(?i)^(local|server):[a-f0-9-]{36}\.(jpg|png|webp|mp4|webm|mov)$`)
-var videoPattern = regexp.MustCompile(`(?i)^(local|server):[a-f0-9-]{36}\.(mp4|webm|mov)$`)
 var colorPattern = regexp.MustCompile(`(?i)^#[a-f0-9]{6}$`)
 
 func defaultAwards() []AwardConfig {
@@ -320,15 +319,25 @@ func validateConfig(raw any) Configuration {
 			out[k] = c[k]
 		}
 	}
-	for _, k := range []string{"mainLeft", "mainRight", "mainBottom", "subtitle"} {
+	for _, k := range []string{"mainTitle", "mainLeft", "mainRight", "mainBottom", "subtitle"} {
 		v, ok := c[k]
 		if !ok || v == nil {
 			v = out[k]
+			if v == nil {
+				v = ""
+			}
 		}
 		s, ok := v.(string)
 		require(ok && length(s) <= 100 && !strings.ContainsRune(s, 0), "展示文案最多 100 字")
 		out[k] = strings.TrimSpace(s)
 	}
+	effect := c["backgroundEffect"]
+	if effect == nil {
+		effect = ""
+	}
+	effectName, effectIsString := effect.(string)
+	require(effectIsString && contains([]string{"", "glow", "particles", "none"}, effectName), "背景特效无效")
+	out["backgroundEffect"] = effect
 	for _, k := range []string{"mainLeftImage", "mainRightImage", "mainBottomImage"} {
 		v := c[k]
 		if v == nil {

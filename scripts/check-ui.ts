@@ -111,7 +111,7 @@ try {
     await admin.locator("input[name=name]").fill("返场");
     await admin.locator("input[name=artist]").fill("全体选手");
     await admin.locator(".dialog-edit .ant-select").click();
-    await admin.getByRole("option", { name: "中场表演", exact: true }).click();
+    await admin.getByRole("option", { name: "嘉宾表演", exact: true }).click();
     await press("保存节目");
     await admin
       .locator(".dialog-programs")

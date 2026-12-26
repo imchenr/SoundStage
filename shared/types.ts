@@ -59,6 +59,7 @@ export interface AwardConfig {
   names: string;
 }
 export type BackgroundFit = "width" | "height" | "contain";
+export type BackgroundEffect = "glow" | "particles" | "none";
 export interface WebAppearance {
   backdrop: string;
   fit: BackgroundFit;
@@ -68,6 +69,8 @@ export interface WebAppearance {
 }
 export interface Configuration {
   title: string;
+  mainTitle?: string;
+  backgroundEffect?: BackgroundEffect;
   backdrop: string;
   webBackdrop: string;
   sideAppearance?: WebAppearance;
@@ -194,6 +197,8 @@ export interface CommonSnapshot {
   webBottomImage?: string;
 }
 export interface StageSnapshot extends CommonSnapshot {
+  mainTitle?: string;
+  backgroundEffect?: BackgroundEffect;
   ends: number;
   voteUrl: string;
   scene?: Scene;
